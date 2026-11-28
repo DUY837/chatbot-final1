@@ -96,7 +96,7 @@ Kết quả 100% trên bộ câu tự viết là **lạc quan** (lỗi của cá
 | Phiếu 2 (người chăm sóc) | – | Chưa có câu trả lời |
 | Kiểm thử bản mẫu – Phiếu 3 (`khao-sat/du-lieu-mo-phong/phieu3.csv`) | Sinh bởi `sim.py` | **MÔ PHỎNG** – dựng sẵn quy trình phân tích, không phải người thật |
 
-Khi có câu trả lời thật: Google Trang tính câu trả lời → mỗi tab *Tệp → Tải xuống → CSV*, đặt tên `phieu1.csv`, `phieu2.csv`, `phieu3.csv` vào một thư mục rồi chạy `python phan_tich.py <thư-mục> ket-qua` (không có `--mo-phong`).
+
 
 ## Khảo sát thật (n = 3) – phát hiện chính
 - 3/3 người quên thuốc ít nhất một lần trong tháng; “nhắc nhở đúng giờ” là mong muốn được nêu.

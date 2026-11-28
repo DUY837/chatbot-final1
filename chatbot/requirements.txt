@@ -1,0 +1,6 @@
+streamlit>=1.35
+pandas
+altair
+# Tuỳ chọn – chỉ cần khi muốn AI trả lời câu ngoài bộ luật:
+# openai      (OpenAI, Gemini qua cổng tương thích OpenAI, …)
+# anthropic   (Claude)

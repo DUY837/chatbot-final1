@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Tâm – bản mẫu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, reassuring – a pharmacist who speaks slowly and clearly.
+   IDEA: the paper pill organiser (hộp chia thuốc sáng–trưa–tối) turned into a phone app.
+   PICTURE: the working phone itself, at the top, big type, big buttons.
+   COLOUR and TYPE: deep teal field, warm paper white, one coral for alarms; Be Vietnam Pro, body 20px+.
+   LAYOUT: screen strip on top, phone centred, short notes for the reviewer underneath. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#e7efee,#0a2423);--ink:light-dark(#10201f,#eef6f5);
+ --scr:light-dark(#fbfaf6,#0f2c2b);--card:light-dark(#ffffff,#163a39);--line:light-dark(#d5dedb,#2b5452);
+ --teal:light-dark(#0b5c58,#7fd1c9);--teal-bg:#0b5c58;--on-teal:#ffffff;--soft:light-dark(#e4f1ef,#1d4644);
+ --coral:light-dark(#b8361a,#ff9c84);--coral-bg:#c0391b;--warn-bg:light-dark(#fff1d6,#4a3a12);--warn:light-dark(#7a4a00,#ffd88a);
+ --ok:light-dark(#1d6b2f,#9be3ab);--ok-bg:light-dark(#e3f4e6,#1d3f25);--mut:light-dark(#4a5b59,#b5c9c6);
+ --fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.big{--fs:23px}:root.huge{--fs:26px}
+:root.hc{--scr:#ffffff;--card:#ffffff;--ink:#000;--mut:#1a1a1a;--line:#000;--teal:#003b38;--soft:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.nw{white-space:nowrap}
+:focus-visible{outline:4px solid #f5b400;outline-offset:2px}
+.top{max-width:1100px;margin:0 auto;padding:24px 16px 8px}
+.top h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0;color:var(--mut);max-width:70ch}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;max-width:1100px;margin:0 auto}
+.strip a{flex:none;padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+.strip a.on{background:var(--teal-bg);color:#fff;border-color:transparent}
+.stage{display:flex;justify-content:center;padding:8px 12px 40px}
+.phone{width:400px;max-width:100%;height:820px;background:var(--scr);border-radius:44px;border:10px solid #142423;box-shadow:0 30px 60px -20px #0b2a2966;position:relative;overflow:hidden;display:flex;flex-direction:column;font-size:var(--fs)}
+.status{display:flex;justify-content:space-between;padding:10px 26px 4px;font-size:15px;font-weight:600}
+.view{flex:1;overflow-y:auto;padding:6px 18px 18px;display:none}
+.view.on{display:block}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+.hd h2{font-size:1.4em;line-height:1.15;margin:0}
+.hd .sub{color:var(--mut);font-size:.8em}
+.ib{min-width:56px;min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:28px;height:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.next{background:var(--teal-bg);color:var(--on-teal);border:0}
+.next .lbl{font-size:.8em;opacity:.9}
+.next .t{font-size:2.2em;font-weight:800;line-height:1}
+.next .who{display:flex;gap:12px;align-items:center;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:18px;border:0;font-weight:700;font-size:1em;cursor:pointer;padding:10px 14px}
+.btn svg{width:28px;height:28px;flex:none}
+.b-main{background:#fff;color:#0b5c58}
+.b-teal{background:var(--teal-bg);color:#fff}
+.b-line{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.b-coral{background:var(--coral-bg);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.slot{margin:18px 0 8px;font-weight:700;display:flex;align-items:center;gap:8px}
+.slot small{font-weight:500;color:var(--mut);font-size:.8em}
+.dose{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.dose .nm{font-weight:700;line-height:1.2}
+.dose .ds{font-size:.8em;color:var(--mut)}
+.tag{margin-left:auto;font-size:.8em;font-weight:700;padding:6px 10px;border-radius:12px;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.tag svg{width:18px;height:18px}
+.t-ok{background:var(--ok-bg);color:var(--ok)}.t-wait{background:var(--warn-bg);color:var(--warn)}.t-skip{background:var(--soft);color:var(--mut)}
+.pill{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--soft)}
+.pill svg{width:40px;height:40px}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 4px 14px}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px;font-weight:600;color:var(--mut);min-height:64px;border-radius:14px;cursor:pointer}
+.nav button svg{width:30px;height:30px}
+.nav button.on{color:var(--teal);background:var(--soft)}
+.snack{position:absolute;left:14px;right:14px;bottom:100px;background:#132726;color:#fff;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;font-size:17px;z-index:5}
+.snack.on{display:flex}.snack button{margin-left:auto;background:none;border:2px solid #fff;color:#fff;border-radius:12px;min-height:48px;padding:0 14px;font-weight:700}
+.sheet{position:absolute;inset:0;background:#0009;display:none;align-items:flex-end;z-index:6}
+.sheet.on{display:flex}
+.sheet .in{background:var(--scr);width:100%;border-radius:28px 28px 0 0;padding:22px 18px 26px}
+.alarm{text-align:center}
+.alarm .ring{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:var(--warn-bg);display:grid;place-items:center}
+.alarm .ring svg{width:56px;height:56px;color:var(--warn)}
+.alarm h3{font-size:1.4em;margin:4px 0}
+.metric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+.m .k{font-size:.8em;color:var(--mut);font-weight:600}
+.m .v{font-size:1.5em;font-weight:800;line-height:1.1}
+.m .u{font-size:.6em;font-weight:500;color:var(--mut)}
+.m .s{font-size:.8em;font-weight:700;margin-top:4px}
+.fig{position:relative;height:180px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.seg button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:.85em;cursor:pointer}
+.seg button.on{border-color:var(--teal);background:var(--soft);color:var(--teal)}
+.step{display:flex;align-items:center;gap:10px;margin:8px 0}
+.step label{flex:1;font-weight:600}
+.step input{width:96px;text-align:center;font-size:1.3em;font-weight:800;min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.step .ib{min-width:60px;min-height:60px;font-size:1.4em;font-weight:800}
+.fb{border-radius:16px;padding:12px;margin-top:10px;font-weight:600;display:none}
+.fb.on{display:block}
+.chat{display:flex;flex-direction:column;height:100%}
+.msgs{flex:1;overflow-y:auto;padding:4px 2px 8px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:12px 14px;border-radius:20px;line-height:1.35}
+.msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.me{background:var(--teal-bg);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.msg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg .acts button{min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--teal);background:transparent;color:var(--teal);font-weight:700;font-size:.8em;cursor:pointer}
+.msg .acts button.red{border-color:var(--coral);color:var(--coral)}
+.say{background:none;border:0;color:var(--mut);font-size:.8em;display:flex;align-items:center;gap:4px;margin-top:6px;min-height:48px;cursor:pointer;padding:0}
+.say svg{width:20px;height:20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+.chips button{flex:none;min-height:48px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:.8em;font-weight:600;cursor:pointer}
+.compose{display:flex;gap:8px;align-items:center;padding-top:6px}
+.compose input{flex:1;min-height:60px;border-radius:18px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:.9em}
+.compose .ib{min-width:60px;min-height:60px}
+.compose .send{background:var(--teal-bg);color:#fff;border:0}
+.mic.live{background:var(--coral-bg);color:#fff;border-color:transparent}
+.contact{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1em;background:var(--soft);color:var(--teal)}
+.contact .call{margin-left:auto;min-width:64px;min-height:64px;border-radius:50%;border:0;background:var(--teal-bg);color:#fff;display:grid;place-items:center;cursor:pointer}
+.contact .call svg{width:30px;height:30px}
+.sos{position:relative;width:100%;min-height:96px;border-radius:24px;border:0;background:var(--coral-bg);color:#fff;font-weight:800;font-size:1.2em;cursor:pointer;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.sos i{position:absolute;inset:0;background:#0003;transform-origin:left;transform:scaleX(0)}
+.sos span{position:relative}
+.sos small{display:block;font-weight:500;font-size:.7em}
+.sw{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sw span{flex:1;font-weight:600}
+.tg{width:76px;height:48px;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:40px;height:40px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-checked=true]{background:var(--teal-bg)}.tg[aria-checked=true]::after{left:32px}
+.prog{display:flex;gap:6px;margin-bottom:14px}.prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--teal-bg)}
+.field{width:100%;min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:1em}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.opt{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.9em;padding:6px}
+.opt.on{border-color:var(--teal);background:var(--soft);color:var(--teal)}
+.colors{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.colors button{width:56px;height:56px;border-radius:50%;border:3px solid var(--line);cursor:pointer}
+.colors button.on{border:4px solid var(--ink)}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+.below{max-width:1100px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;font-size:15px}
+.below h3{margin:0 0 6px;font-size:17px}
+.below p{margin:0;color:var(--mut)}
+@media(max-width:440px){.phone{border-width:0;border-radius:0;height:calc(100vh - 60px);min-height:640px}.stage{padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M9.2 7.9l5.6 8.2"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" stroke-width="3"/></symbol>
+ <symbol id="i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M14 20c0-2.6 1.3-4.6 3-4.6s3.5 2 3.5 4.6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20l18-8L3 4l3 8z"/><path d="M6 12h15"/></symbol>
+ <symbol id="i-speak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></symbol>
+ <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18L8 6l5 12M4.8 14h6.4M15 18l3-7 3 7M15.9 16h4.2"/></symbol>
+</svg>
+
+<header class="top">
+ <h1>An Tâm – ứng dụng nhắc uống thuốc và theo dõi sức khỏe cho người cao tuổi</h1>
+ <p>Bản mẫu tương tác (high-fidelity prototype) kèm trợ lý trò chuyện. Bấm thử trực tiếp trên điện thoại bên dưới, hoặc chọn nhanh từng màn hình.</p>
+</header>
+<nav class="strip" id="strip" aria-label="Chọn màn hình"></nav>
+
+<main class="stage">
+ <div class="phone" id="phone">
+  <div class="status"><span id="clock">11:50</span><span>An Tâm</span></div>
+
+  <!-- HOME -->
+  <section class="view" id="v-home" aria-label="Hôm nay">
+   <div class="hd"><div><div class="sub" id="today"></div><h2>Chào bác Hùng</h2></div>
+    <button class="ib" data-go="display" aria-label="Cỡ chữ và hiển thị"><svg><use href="#i-text"/></svg></button></div>
+   <div class="card next" id="nextCard"></div>
+   <div id="doseList"></div>
+  </section>
+
+  <!-- MEDS -->
+  <section class="view" id="v-meds" aria-label="Thuốc của tôi">
+   <div class="hd"><h2>Thuốc của bác</h2></div>
+   <div id="medList"></div>
+   <button class="btn b-teal" data-go="add-med"><svg><use href="#i-plus"/></svg>Thêm thuốc mới</button>
+  </section>
+
+  <!-- ADD MED WIZARD -->
+  <section class="view" id="v-add-med" aria-label="Thêm thuốc">
+   <div class="hd"><button class="ib" id="wzBack" aria-label="Quay lại"><svg><use href="#i-back"/></svg></button><h2 style="flex:1">Thêm thuốc</h2><span class="sub" id="wzN"></span></div>
+   <div class="prog" id="wzProg"></div>
+   <div id="wz"></div>
+  </section>
+
+  <!-- HEALTH -->
+  <section class="view" id="v-health" aria-label="Sức khỏe">
+   <div class="hd"><h2>Sức khỏe</h2><span class="sub">7 ngày qua</span></div>
+   <div class="metric" id="metrics"></div>
+   <div class="card" style="margin-top:14px">
+    <div style="font-weight:700">Huyết áp tâm thu (số trên)</div>
+    <div class="sub" style="font-size:.8em;color:var(--mut)">Vùng xanh: dưới 140 mmHg</div>
+    <div class="fig"><svg id="bpChart" role="img" aria-label="Biểu đồ huyết áp 7 ngày"></svg></div>
+   </div>
+   <button class="btn b-teal" data-go="add-measure"><svg><use href="#i-plus"/></svg>Ghi chỉ số mới</button>
+  </section>
+
+  <!-- ADD MEASURE -->
+  <section class="view" id="v-add-measure" aria-label="Ghi chỉ số">
+   <div class="hd"><button class="ib" data-go="health" aria-label="Quay lại"><svg><use href="#i-back"/></svg></button><h2 style="flex:1">Ghi chỉ số</h2></div>
+   <div class="seg" id="mType"></div>
+   <div id="mForm"></div>
+   <button class="btn b-teal" id="mSave" style="margin-top:14px"><svg><use href="#i-check"/></svg>Lưu chỉ số</button>
+   <div class="fb" id="mFb" role="status"></div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="view" id="v-chat" aria-label="Trợ lý An">
+   <div class="chat">
+    <div class="hd" style="margin-bottom:6px"><div><h2>Trợ lý An</h2><div class="sub" id="aiMode">Hỏi bằng lời hoặc gõ chữ</div></div></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="compose" id="compose">
+     <button type="button" class="ib mic" id="mic" aria-label="Nói" hidden><svg><use href="#i-mic"/></svg></button>
+     <input id="ask" placeholder="Bác muốn hỏi gì ạ?" autocomplete="off" aria-label="Câu hỏi">
+     <button class="ib send" aria-label="Gửi"><svg><use href="#i-send"/></svg></button>
+    </form>
+   </div>
+  </section>
+
+  <!-- FAMILY / SOS -->
+  <section class="view" id="v-family" aria-label="Người thân">
+   <div class="hd"><h2>Người thân</h2></div>
+   <button class="sos" id="sos"><i id="sosFill"></i><span>GỌI KHẨN CẤP<small>Giữ nút 2 giây để gọi con và báo vị trí</small></span></button>
+   <div style="height:14px"></div>
+   <div id="contacts"></div>
+   <div class="card" style="margin-top:6px">
+    <div class="sw"><span>Báo cho con khi bác quên thuốc quá 30 phút</span><button class="tg" role="switch" aria-checked="true" aria-label="Báo cho con khi quên thuốc"></button></div>
+    <div class="sw" style="border:0"><span>Gửi chỉ số sức khỏe hằng tuần cho con</span><button class="tg" role="switch" aria-checked="false" aria-label="Gửi chỉ số hằng tuần"></button></div>
+   </div>
+  </section>
+
+  <!-- DISPLAY -->
+  <section class="view" id="v-display" aria-label="Hiển thị">
+   <div class="hd"><button class="ib" data-go="home" aria-label="Quay lại"><svg><use href="#i-back"/></svg></button><h2 style="flex:1">Chữ và màu</h2></div>
+   <div style="font-weight:700;margin-bottom:8px">Cỡ chữ</div>
+   <div class="opts" id="sizes" style="grid-template-columns:repeat(3,1fr)"></div>
+   <div class="card">
+    <div class="sw"><span>Tương phản cao (chữ đen nền trắng)</span><button class="tg" role="switch" aria-checked="false" id="hcT" aria-label="Tương phản cao"></button></div>
+    <div class="sw"><span>Đọc to lời nhắc</span><button class="tg" role="switch" aria-checked="true" aria-label="Đọc to lời nhắc"></button></div>
+    <div class="sw" style="border:0"><span>Rung mạnh khi đến giờ</span><button class="tg" role="switch" aria-checked="true" aria-label="Rung mạnh"></button></div>
+   </div>
+   <p style="font-size:.85em">Xem trước: <b>Metformin 500mg – 1 viên sau ăn tối</b></p>
+  </section>
+
+  <nav class="nav" id="nav" aria-label="Điều hướng chính">
+   <button data-go="home"><svg><use href="#i-home"/></svg>Hôm nay</button>
+   <button data-go="meds"><svg><use href="#i-pill"/></svg>Thuốc</button>
+   <button data-go="health"><svg><use href="#i-heart"/></svg>Sức khỏe</button>
+   <button data-go="chat"><svg><use href="#i-chat"/></svg>Trợ lý</button>
+   <button data-go="family"><svg><use href="#i-family"/></svg>Người thân</button>
+  </nav>
+
+  <div class="snack" id="snack" role="status"><span id="snackT"></span><button id="undo">Hoàn tác</button></div>
+
+  <div class="sheet" id="alarm" role="dialog" aria-modal="true" aria-label="Đến giờ uống thuốc">
+   <div class="in alarm">
+    <div class="ring"><svg><use href="#i-bell"/></svg></div>
+    <div class="sub" style="color:var(--mut)">12:00 · Buổi trưa</div>
+    <h3>Đến giờ uống thuốc</h3>
+    <div class="dose" style="text-align:left" id="alarmDose"></div>
+    <button class="btn b-teal" id="aTake"><svg><use href="#i-check"/></svg>Tôi đã uống</button>
+    <div class="row2"><button class="btn b-line" id="aSnooze"><svg><use href="#i-clock"/></svg>Nhắc lại 10 phút</button><button class="btn b-line" id="aSkip">Bỏ qua lần này</button></div>
+   </div>
+  </div>
+
+  <div class="sheet" id="dlg" role="dialog" aria-modal="true">
+   <div class="in" style="text-align:center"><div id="dlgT" style="font-size:1.1em;font-weight:700;margin-bottom:6px"></div><div id="dlgB" style="color:var(--mut);margin-bottom:16px"></div><button class="btn b-teal" id="dlgOk">Đóng</button></div>
+  </div>
+ </div>
+</main>
+
+<section class="below">
+ <div><h3>Dữ liệu mẫu</h3><p>Hồ sơ “bác Hùng, 72 tuổi, tăng huyết áp và tiểu đường type 2” là dữ liệu giả lập. Đồng hồ cố định 11:50 để trình diễn lời nhắc 12:00.</p></div>
+ <div><h3>Trợ lý An</h3><p>Hiểu câu tiếng Việt có dấu hoặc không dấu bằng bộ luật nhận diện ý định; câu ngoài phạm vi được chuyển cho mô hình ngôn ngữ (khi được cấp quyền). Không bao giờ tự đổi liều thuốc.</p></div>
+ <div><h3>Không phải lời khuyên y tế</h3><p>Ngưỡng chỉ số chỉ để tham khảo. Mọi thay đổi về thuốc cần hỏi bác sĩ hoặc dược sĩ.</p></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOW='11:50';
+const meds=[
+ {id:'aml',name:'Amlodipin',dose:'5mg',qty:1,purpose:'Hạ huyết áp',color:'#f2f2f2',shape:'round',times:['07:00'],stock:18,note:'Uống buổi sáng, trước hoặc sau ăn đều được'},
+ {id:'met',name:'Metformin',dose:'500mg',qty:1,purpose:'Kiểm soát đường huyết',color:'#ffffff',shape:'oval',times:['07:00','19:00'],stock:5,note:'Uống ngay sau bữa ăn'},
+ {id:'cal',name:'Canxi + D3',dose:'',qty:1,purpose:'Bổ sung canxi cho xương',color:'#f6c445',shape:'oval',times:['12:00'],stock:40,note:'Uống sau bữa trưa'},
+ {id:'ato',name:'Atorvastatin',dose:'10mg',qty:1,purpose:'Giảm mỡ máu',color:'#e98a7a',shape:'round',times:['21:00'],stock:26,note:'Uống trước khi ngủ'}];
+const slots=[['Sáng','05:00','10:59'],['Trưa','11:00','15:59'],['Tối','16:00','23:59']];
+let doses=[];meds.forEach(m=>m.times.forEach(t=>doses.push({id:m.id+t,med:m,time:t,st:t<'10:00'?'taken':'wait',at:t<'10:00'?'07:12':''})));
+doses.sort((a,b)=>a.time.localeCompare(b.time));
+const log={bp:[[138,86],[142,88],[135,84],[131,82],[139,87],[128,80],[132,84]],glu:[7.1,6.9,7.4,6.6,6.8,7.0,6.8],hr:[74,78,72,76,75,73,76],w:[62.4,62.3,62.5,62.2,62.1,62.2,62.0]};
+const contacts=[{n:'Lan',r:'Con gái',p:'0912 345 678'},{n:'Minh',r:'Con trai',p:'0987 654 321'},{n:'BS Hòa',r:'Bác sĩ gia đình',p:'0243 888 999'},{n:'115',r:'Cấp cứu',p:'115'}];
+const days=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const d=new Date();$('#today').textContent=days[d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1);
+
+const pillSvg=(m)=>m.shape==='round'?`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="${esc(m.color)}" stroke="#5b6b69" stroke-width="2"/><path d="M11 20h18" stroke="#5b6b69" stroke-width="1.5"/></svg>`:`<svg viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="16" rx="8" fill="${esc(m.color)}" stroke="#5b6b69" stroke-width="2"/></svg>`;
+const qtyTxt=m=>m.qty+' viên'+(m.dose?' · '+m.dose:'');
+const tag=st=>st==='taken'?'<span class="tag t-ok"><svg><use href="#i-check"/></svg>Đã uống</span>':st==='skip'?'<span class="tag t-skip">Đã bỏ qua</span>':st==='snooze'?'<span class="tag t-wait">Nhắc lại 12:10</span>':'<span class="tag t-wait">Chưa uống</span>';
+const nextDose=()=>doses.find(x=>x.st!=='taken'&&x.st!=='skip');
+
+function renderHome(){
+ const n=nextDose();
+ $('#nextCard').innerHTML=n?`<div class="lbl">Lần uống tiếp theo</div><div class="t">${n.time}</div>
+  <div class="who"><div class="pill" style="background:#ffffff26">${pillSvg(n.med)}</div><div><div style="font-weight:700">${esc(n.med.name)}</div><div style="font-size:.8em;opacity:.9">${qtyTxt(n.med)} · ${esc(n.med.note)}</div></div></div>
+  <button class="btn b-main" data-take="${n.id}"><svg><use href="#i-check"/></svg>Tôi đã uống</button>`:'<div class="t" style="font-size:1.3em">Hôm nay bác đã uống đủ thuốc</div>';
+ $('#doseList').innerHTML=slots.map(([nm,a,b])=>{const ds=doses.filter(x=>x.time>=a&&x.time<=b);if(!ds.length)return'';
+  return`<div class="slot">${nm} <small>${ds[0].time}</small></div>`+ds.map(x=>`<div class="dose"><div class="pill">${pillSvg(x.med)}</div><div><div class="nm">${esc(x.med.name)}</div><div class="ds">${qtyTxt(x.med)}${x.at?' · lúc '+x.at:''}</div></div>${tag(x.st)}</div>`).join('')}).join('');
+}
+function renderMeds(){
+ $('#medList').innerHTML=meds.map(m=>`<div class="dose"><div class="pill">${pillSvg(m)}</div><div><div class="nm">${esc(m.name)} ${esc(m.dose)}</div><div class="ds">${esc(m.purpose)}<br>${m.times.join(' · ')}</div></div>${m.stock<=7?`<span class="tag t-wait">Còn ${m.stock} viên</span>`:`<span class="tag t-skip">Còn ${m.stock}</span>`}</div>`).join('');
+}
+let last=null;
+function take(id,src){const x=doses.find(z=>z.id===id);if(!x)return;last={x,prev:x.st,prevAt:x.at};x.st='taken';x.at=NOW;x.med.stock=Math.max(0,x.med.stock-x.med.qty);
+ renderHome();renderMeds();snack(`Đã ghi: ${x.med.name} lúc ${NOW}`);return x}
+let snT;function snack(t){$('#snackT').textContent=t;$('#snack').classList.add('on');clearTimeout(snT);snT=setTimeout(()=>$('#snack').classList.remove('on'),8000)}
+$('#undo').onclick=()=>{if(!last)return;last.x.st=last.prev;last.x.at=last.prevAt;last.x.med.stock+=last.x.med.qty;last=null;renderHome();renderMeds();$('#snack').classList.remove('on')};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-take]');if(t)take(t.dataset.take);const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+/* health */
+const cls={bp:(s,di)=>s>=180||di>=120?['Rất cao – gọi bác sĩ','coral']:s>=140||di>=90?['Cao hơn mục tiêu','warn']:s<90||di<60?['Thấp','warn']:s>=120||di>=80?['Hơi cao','warn']:['Bình thường','ok'],
+ glu:v=>v<3.9?['Thấp – ăn nhẹ ngay','coral']:v>13.9?['Rất cao – gọi bác sĩ','coral']:v>7.2?['Cao hơn mục tiêu','warn']:['Trong mục tiêu','ok'],
+ hr:v=>v<50||v>120?['Bất thường','coral']:v>100?['Hơi nhanh','warn']:['Bình thường','ok'],w:()=>['Ổn định','ok']};
+const col={ok:'var(--ok)',warn:'var(--warn)',coral:'var(--coral)'};
+function renderHealth(){const b=log.bp.at(-1),g=log.glu.at(-1),h=log.hr.at(-1),w=log.w.at(-1);
+ const it=[['Huyết áp',b.join('/'),'mmHg',cls.bp(...b)],['Đường huyết lúc đói',String(g).replace('.',','),'mmol/L',cls.glu(g)],['Nhịp tim',h,'lần/phút',cls.hr(h)],['Cân nặng',String(w).replace('.',','),'kg',cls.w()]];
+ $('#metrics').innerHTML=it.map(([k,v,u,[s,c]])=>`<div class="m"><div class="k">${k}</div><div class="v">${v} <span class="u">${u}</span></div><div class="s" style="color:${col[c]}">${s}</div></div>`).join('');drawBP()}
+function drawBP(){const s=$('#bpChart');const W=s.clientWidth||320,H=s.clientHeight||180;if(!W)return;const p={l:34,r:10,t:10,b:26},lo=110,hi=160;
+ const X=i=>p.l+i*(W-p.l-p.r)/(log.bp.length-1),Y=v=>p.t+(hi-v)*(H-p.t-p.b)/(hi-lo);const dn=['T7','CN','T2','T3','T4','T5','Hôm nay'];
+ let o=`<rect x="${p.l}" y="${Y(140)}" width="${W-p.l-p.r}" height="${Y(lo)-Y(140)}" fill="var(--ok-bg)"/>`;
+ [120,140,160].forEach(v=>o+=`<text x="${p.l-6}" y="${Y(v)+5}" font-size="13" text-anchor="end" fill="var(--mut)">${v}</text>`);
+ o+=`<polyline fill="none" stroke="var(--teal)" stroke-width="3" points="${log.bp.map((v,i)=>X(i)+','+Y(v[0])).join(' ')}"/>`;
+ log.bp.forEach((v,i)=>{o+=`<circle cx="${X(i)}" cy="${Y(v[0])}" r="6" fill="${v[0]>=140?'var(--coral)':'var(--teal)'}"/>`;if(i%2===0||i===6)o+=`<text x="${X(i)}" y="${H-6}" font-size="12" text-anchor="${i===6?'end':'middle'}" fill="var(--mut)">${dn[i].slice(0,i===6?7:3)}</text>`});s.innerHTML=o}
+const drawObs=new ResizeObserver(drawBP);drawObs.observe($('#bpChart'));
+let mt='bp';const mDef={bp:{n:'Huyết áp',f:[['Số trên (tâm thu)',130,1],['Số dưới (tâm trương)',80,1]]},glu:{n:'Đường huyết',f:[['mmol/L',6.5,.1]]},hr:{n:'Nhịp tim',f:[['lần/phút',75,1]]},w:{n:'Cân nặng',f:[['kg',62,.1]]}};
+function renderMForm(){$('#mType').innerHTML=Object.entries(mDef).map(([k,v])=>`<button class="${k===mt?'on':''}" data-mt="${k}" aria-pressed="${k===mt}">${v.n}</button>`).join('');
+ $('#mForm').innerHTML=mDef[mt].f.map(([l,v,st],i)=>`<div class="step"><label for="mv${i}">${l}</label><button class="ib" data-st="${i}" data-d="${-st}" aria-label="Giảm">−</button><input id="mv${i}" inputmode="decimal" value="${v}"><button class="ib" data-st="${i}" data-d="${st}" aria-label="Tăng">+</button></div>`).join('');$('#mFb').className='fb'}
+$('#mType').onclick=e=>{const b=e.target.closest('[data-mt]');if(b){mt=b.dataset.mt;renderMForm()}};
+$('#mForm').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;const i=$('#mv'+b.dataset.st);const v=parseFloat(i.value.replace(',','.'))+parseFloat(b.dataset.d);i.value=Math.round(v*10)/10};
+function addMeasure(k,vals){if(k==='bp')log.bp.push(vals);else log[k].push(vals[0]);Object.values(log).forEach(a=>a.length>7&&a.shift());renderHealth();return k==='bp'?cls.bp(...vals):cls[k](vals[0])}
+$('#mSave').onclick=()=>{const v=mDef[mt].f.map((_,i)=>parseFloat($('#mv'+i).value.replace(',','.')));if(v.some(isNaN)){fb('Bác kiểm tra lại số vừa nhập giúp cháu.','warn');return}
+ const [s,c]=addMeasure(mt,v);fb(`Đã lưu ${mDef[mt].n.toLowerCase()} ${v.join('/')} – ${s}.`+(c==='coral'?' Bác nên gọi bác sĩ ngay.':''),c)};
+function fb(t,c){const f=$('#mFb');f.textContent=t;f.className='fb on';f.style.background=c==='ok'?'var(--ok-bg)':'var(--warn-bg)';f.style.color=col[c]}
+
+/* wizard */
+const wz={step:0,name:'',color:'#ffffff',shape:'round',times:['07:00'],qty:1};const W_N=4;
+const commons=['Paracetamol','Losartan','Omeprazol','Aspirin'];
+function renderWz(){$('#wzN').textContent=`Bước ${wz.step+1}/${W_N}`;$('#wzProg').innerHTML=Array.from({length:W_N},(_,i)=>`<i class="${i<=wz.step?'on':''}"></i>`).join('');
+ const nx=(t,dis)=>`<button class="btn b-teal" id="wzNext" style="margin-top:16px" ${dis?'disabled style="opacity:.5;margin-top:16px"':''}>${t}</button>`;let h='';
+ if(wz.step===0)h=`<label for="wzName" style="font-weight:700">Tên thuốc (xem trên vỏ hộp)</label><input class="field" id="wzName" value="${esc(wz.name)}" placeholder="Ví dụ: Losartan 50mg" style="margin-top:8px"><div class="sub" style="margin:12px 0 6px;color:var(--mut);font-size:.8em">Hoặc chọn nhanh:</div><div class="opts">${commons.map(c=>`<button class="opt ${wz.name===c?'on':''}" data-nm="${c}">${c}</button>`).join('')}</div>`+nx('Tiếp tục');
+ if(wz.step===1)h=`<div style="font-weight:700">Viên thuốc trông thế nào?</div><div class="opts">${[['round','Tròn'],['oval','Dài']].map(([k,l])=>`<button class="opt ${wz.shape===k?'on':''}" data-sh="${k}">${pillSvg({shape:k,color:wz.color})}${l}</button>`).join('')}</div><div style="font-weight:700">Màu</div><div class="colors">${['#ffffff','#f6c445','#e98a7a','#8fc1e8','#a7d89b'].map(c=>`<button style="background:${c}" class="${wz.color===c?'on':''}" data-cl="${c}" aria-label="Màu ${c}"></button>`).join('')}</div>`+nx('Tiếp tục');
+ if(wz.step===2)h=`<div style="font-weight:700">Uống vào lúc nào? <span class="sub" style="color:var(--mut);font-weight:500;font-size:.8em">(chọn được nhiều)</span></div><div class="opts">${[['07:00','Sáng 7:00'],['12:00','Trưa 12:00'],['19:00','Tối 19:00'],['21:00','Trước ngủ 21:00']].map(([t,l])=>`<button class="opt ${wz.times.includes(t)?'on':''}" data-tm="${t}" aria-pressed="${wz.times.includes(t)}">${l}</button>`).join('')}</div><div class="step"><label>Mỗi lần uống</label><button class="ib" data-q="-1" aria-label="Bớt">−</button><input value="${wz.qty} viên" readonly aria-label="Số viên" style="width:110px"><button class="ib" data-q="1" aria-label="Thêm">+</button></div>`+nx('Xem lại',!wz.times.length);
+ if(wz.step===3)h=`<div class="card"><div class="dose" style="border:0;padding:0;margin:0"><div class="pill">${pillSvg(wz)}</div><div><div class="nm">${esc(wz.name)}</div><div class="ds">${wz.qty} viên mỗi lần</div></div></div><div style="margin-top:10px">Giờ uống: <b>${wz.times.join(', ')}</b></div></div><p style="font-size:.85em;color:var(--mut)">Bác kiểm tra lại cho đúng với đơn của bác sĩ nhé.</p>`+nx('Lưu thuốc');
+ $('#wz').innerHTML=h;const ni=$('#wzName');if(ni)ni.oninput=()=>wz.name=ni.value}
+$('#wz').onclick=e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.nm){wz.name=t.dataset.nm;renderWz()}else if(t.dataset.sh){wz.shape=t.dataset.sh;renderWz()}else if(t.dataset.cl){wz.color=t.dataset.cl;renderWz()}
+ else if(t.dataset.tm){const i=wz.times.indexOf(t.dataset.tm);i<0?wz.times.push(t.dataset.tm):wz.times.splice(i,1);wz.times.sort();renderWz()}
+ else if(t.dataset.q){wz.qty=Math.min(4,Math.max(1,wz.qty+ +t.dataset.q));renderWz()}
+ else if(t.id==='wzNext'){if(wz.step===0&&!wz.name.trim()){$('#wzName').focus();$('#wzName').style.borderColor='var(--coral)';return}
+  if(wz.step<3){wz.step++;renderWz()}else{const m={id:'n'+Date.now(),name:wz.name.trim(),dose:'',qty:wz.qty,purpose:'Theo đơn bác sĩ',color:wz.color,shape:wz.shape,times:[...wz.times],stock:30,note:''};meds.push(m);
+   m.times.forEach(tm=>doses.push({id:m.id+tm,med:m,time:tm,st:'wait',at:''}));doses.sort((a,b)=>a.time.localeCompare(b.time));Object.assign(wz,{step:0,name:'',times:['07:00'],qty:1});renderMeds();renderHome();go('meds');snack('Đã thêm '+m.name)}}};
+$('#wzBack').onclick=()=>{if(wz.step>0){wz.step--;renderWz()}else go('meds')};
+
+/* contacts & sos */
+$('#contacts').innerHTML=contacts.map((c,i)=>`<div class="contact"><div class="av" ${c.n==='115'?'style="background:var(--warn-bg);color:var(--coral)"':''}>${esc(c.n.slice(0,3))}</div><div><div style="font-weight:700">${esc(c.n)}</div><div style="font-size:.8em;color:var(--mut)">${esc(c.r)} · <span class="nw">${esc(c.p)}</span></div></div><button class="call" data-call="${i}" aria-label="Gọi ${esc(c.n)}"><svg><use href="#i-phone"/></svg></button></div>`).join('');
+function dialog(t,b){$('#dlgT').textContent=t;$('#dlgB').textContent=b;$('#dlg').classList.add('on')}
+$('#dlgOk').onclick=()=>$('#dlg').classList.remove('on');
+function call(i){const c=contacts[i];dialog('Đang gọi '+c.n+'…','('+c.r+' · '+c.p+') – bản mẫu chỉ mô phỏng cuộc gọi.')}
+$('#contacts').onclick=e=>{const b=e.target.closest('[data-call]');if(b)call(+b.dataset.call)};
+let hold,start;const sos=$('#sos'),fill=$('#sosFill');
+const down=e=>{e.preventDefault();start=performance.now();const tick=()=>{const p=Math.min(1,(performance.now()-start)/2000);fill.style.transform=`scaleX(${p})`;if(p<1)hold=requestAnimationFrame(tick);else{up();dialog('Đã gửi cảnh báo khẩn cấp','Đang gọi con gái Lan và gửi vị trí của bác (mô phỏng).')}};hold=requestAnimationFrame(tick)};
+const up=()=>{cancelAnimationFrame(hold);fill.style.transform='scaleX(0)'};
+sos.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>sos.addEventListener(ev,up));
+sos.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)down(e)});sos.addEventListener('keyup',up);
+$$('.tg').forEach(t=>t.addEventListener('click',()=>{const v=t.getAttribute('aria-checked')!=='true';t.setAttribute('aria-checked',v);if(t.id==='hcT')document.documentElement.classList.toggle('hc',v)}));
+const sizes=[['','A','Vừa'],['big','A+','Lớn'],['huge','A++','Rất lớn']];
+function renderSizes(){const cur=sizes.find(s=>s[0]&&document.documentElement.classList.contains(s[0]))?.[0]||'';$('#sizes').innerHTML=sizes.map(([k,a,l])=>`<button class="opt ${k===cur?'on':''}" data-sz="${k}" style="flex-direction:column;gap:0"><b style="font-size:1.2em">${a}</b>${l}</button>`).join('')}
+$('#sizes').onclick=e=>{const b=e.target.closest('[data-sz]');if(!b)return;document.documentElement.classList.remove('big','huge');if(b.dataset.sz)document.documentElement.classList.add(b.dataset.sz);try{localStorage.setItem('antam-size',b.dataset.sz)}catch(_){}renderSizes();drawBP()};
+try{const s=localStorage.getItem('antam-size');if(s)document.documentElement.classList.add(s)}catch(_){}
+
+/* alarm */
+function showAlarm(){const x=doses.find(z=>z.time==='12:00');if(!x)return;$('#alarmDose').innerHTML=`<div class="pill">${pillSvg(x.med)}</div><div><div class="nm">${esc(x.med.name)}</div><div class="ds">${qtyTxt(x.med)} · ${esc(x.med.note)}</div></div>`;$('#alarm').classList.add('on')}
+$('#aTake').onclick=()=>{const x=doses.find(z=>z.time==='12:00');take(x.id);$('#alarm').classList.remove('on')};
+$('#aSnooze').onclick=()=>{const x=doses.find(z=>z.time==='12:00');x.st='snooze';renderHome();$('#alarm').classList.remove('on');snack('Sẽ nhắc lại lúc 12:10')};
+$('#aSkip').onclick=()=>{const x=doses.find(z=>z.time==='12:00');last={x,prev:x.st,prevAt:x.at};x.st='skip';renderHome();$('#alarm').classList.remove('on');snack('Đã ghi bỏ qua Canxi + D3')};
+
+/* ===== Chatbot: NLU luật + mô hình ngôn ngữ dự phòng ===== */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^\w\s\/.,?]/g,' ').replace(/\s+/g,' ').trim();
+const boDau=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+/* bỏ dấu thì "tôi" (đại từ) trùng "tối" (buổi): câu có dấu xét chữ "tối"; câu không dấu chỉ nhận "toi" khi có từ chỉ thời gian */
+const buoi=(t,raw='')=>{if(/\bsang\b/.test(t))return'Sáng';if(/\btrua\b|\bchieu\b/.test(t))return'Trưa';
+ if(raw!==boDau(raw))return/tối|đêm|trước (khi )?ngủ/.test(raw.toLowerCase())?'Tối':null;
+ return/buoi toi|toi nay|toi qua|toi mai|ban toi|thuoc toi|lieu toi|cu toi|uong toi|\bdem\b|truoc (khi )?ngu/.test(t)?'Tối':null};
+function nlu(raw){const t=norm(raw);const num=t.match(/\d+(?:[.,]\d+)?/g)||[];
+ if(/dau (o )?nguc|tuc nguc|kho tho|ngat|bat tinh|meo mieng|liet|te (nua|mot ben)|cap cuu|\b115\b|nguy kich|dot quy/.test(t))return{intent:'emergency'};
+ if(/(goi|lien lac|nhan tin|bao)( cho| cuoc)? .*(con|chau|lan|minh|bac si|nguoi nha|vo|chong)/.test(t))return{intent:'call',who:/lan|con gai/.test(t)?0:/minh|con trai/.test(t)?1:/bac si/.test(t)?2:0};
+ const bpm=t.match(/(\d{2,3})\s*(?:\/|tren|-|\s)\s*(\d{2,3})/);
+ if(/huyet ap|\bha\b/.test(t)&&bpm)return{intent:'record_bp',s:+bpm[1],d:+bpm[2]};
+ if(/(ghi|do|nhap|luu) (lai )?huyet ap|huyet ap$/.test(t)&&!/thuoc|tuan|the nao|ra sao/.test(t))return{intent:'ask_measure',k:'bp'};
+ if(/duong huyet|duong mau|\bduong\b|tieu duong/.test(t)&&num.length)return{intent:'record_glu',v:parseFloat(num[0].replace(',','.'))};
+ if(/nhip tim|\bmach\b|tim dap/.test(t)&&num.length)return{intent:'record_hr',v:+num[0]};
+ if(/can nang|\bkg\b|\bky\b|\bcan\b/.test(t)&&num.length)return{intent:'record_w',v:parseFloat(num[0].replace(',','.'))};
+ if(/chong mat|dau dau|hoa mat|buon non|non |run tay|met moi|\bmet\b|kho chiu|kho ngu|ngu khong (ngon|duoc)|va mo hoi|\bsot\b|dau bung|mat ngu|ngua|phat ban/.test(t))return{intent:'symptom'};
+ if(/quen|bo lo|lo (mat )?(lieu|cu|uong)|chua kip uong/.test(t))return{intent:'missed',b:buoi(t,raw)};
+ if(/nhac (lai|sau|toi|minh)|de (lat|sau)|hoan|(\d+) phut nua/.test(t))return{intent:'snooze'};
+ if(/(toi|den|da den) gio uong|bao lau nua|(lieu|lan|cu|thuoc) (tiep|ke tiep|ke)|uong.*(tiep|ke tiep)|may gio|khi nao|bao gio|sap (toi|phai) uong|sap toi/.test(t)&&/uong|thuoc|lieu|cu/.test(t))return{intent:'next'};
+ if(/uong.*chua( nhi| ha| a)?\s*\??$|uong chua|co uong.*khong\s*\??$/.test(t))return{intent:'check',b:buoi(t,raw)};
+ if(/(da|vua|moi) uong|uong (roi|xong|het)|uong thuoc (roi|xong)|uong .*(xong|roi)( nhe| a| nha| chau)*\s*$|xong thuoc/.test(t))return{intent:'mark_taken',b:buoi(t,raw)};
+ if(/con bao nhieu|con may|het thuoc|sap het|mua (them )?thuoc|con du/.test(t))return{intent:'stock'};
+ const mm=meds.find(m=>t.includes(norm(m.name).split(' ')[0]));
+ if(mm&&/(de )?lam gi|tri|chua|cong dung|tac dung|la thuoc gi|cua benh gi/.test(t))return{intent:'med_info',med:mm.id};
+ if(/uong (thuoc )?gi|uong nhung|lich (uong|thuoc)|thuoc gi|thuoc nao|danh sach thuoc|hom nay.*thuoc|ngay mai.*thuoc|(xem|cho xem).*thuoc|thuoc (buoi )?(sang|trua|chieu|toi)$/.test(t))return{intent:'schedule',b:buoi(t,raw)};
+ if(/suc khoe|chi so|tinh hinh|tuan (nay|qua)|dao nay|ket qua|on khong|the nao|ra sao/.test(t)&&!/thoi tiet/.test(t))return{intent:'summary'};
+ if(/lam duoc gi|giup (gi|duoc)|huong dan|biet lam gi|cach dung|su dung|khong biet dung|dung the nao/.test(t))return{intent:'help'};
+ if(/^(chao|xin chao|alo|hello|hi)\b|^(chau|an) oi/.test(t))return{intent:'greet'};
+ if(/cam on|tot qua|hay qua|ok\b|duoc roi/.test(t))return{intent:'thanks'};
+ return{intent:'fallback'}}
+window.anTamNLU=nlu;
+const fmtList=ds=>ds.map(x=>`${x.time} – ${x.med.name} ${qtyTxt(x.med)} (${x.st==='taken'?'đã uống':x.st==='skip'?'đã bỏ qua':'chưa uống'})`).join('\n');
+function reply(raw){const r=nlu(raw);const n=nextDose();
+ switch(r.intent){
+ case 'emergency':return{t:'Bác ơi, đây có thể là dấu hiệu khẩn cấp. Bác hãy gọi cấp cứu 115 ngay, ngồi nghỉ, không tự đi lại một mình. Cháu báo cho chị Lan luôn nhé.',a:[['Gọi 115','call:3','red'],['Gọi chị Lan','call:0']]};
+ case 'call':return{t:`Cháu gọi cho ${contacts[r.who].n} (${contacts[r.who].r}) giúp bác nhé.`,a:[['Gọi ngay','call:'+r.who]]};
+ case 'record_bp':{const c=addMeasure('bp',[r.s,r.d]);return{t:`Cháu đã ghi huyết áp ${r.s}/${r.d} mmHg – ${c[0].toLowerCase()}.`+(c[1]==='coral'?' Bác nghỉ ngơi và gọi bác sĩ ngay nhé.':c[1]==='warn'?' Bác ngồi nghỉ 5 phút rồi đo lại cho chắc ạ.':' Tốt lắm ạ!'),a:c[1]==='coral'?[['Gọi BS Hòa','call:2','red']]:[['Xem biểu đồ','go:health']]}}
+ case 'record_glu':{const c=addMeasure('glu',[r.v]);return{t:`Cháu đã ghi đường huyết ${String(r.v).replace('.',',')} mmol/L – ${c[0].toLowerCase()}.`,a:[['Xem biểu đồ','go:health']]}}
+ case 'record_hr':{const c=addMeasure('hr',[r.v]);return{t:`Cháu đã ghi nhịp tim ${r.v} lần/phút – ${c[0].toLowerCase()}.`}}
+ case 'record_w':{addMeasure('w',[r.v]);return{t:`Cháu đã ghi cân nặng ${String(r.v).replace('.',',')} kg.`}}
+ case 'ask_measure':return{t:'Bác đọc giúp cháu 2 số trên máy đo nhé, ví dụ: “huyết áp 130 trên 80”. Hoặc bác bấm nút dưới để nhập.',a:[['Mở màn hình ghi','go:add-measure']]};
+ case 'symptom':return{t:'Cháu rất tiếc bác thấy không khỏe. Bác ngồi nghỉ, uống chút nước. Nếu bác có đau ngực, khó thở hay yếu tay chân thì gọi 115 ngay. Bác có muốn đo huyết áp hoặc gọi bác sĩ không ạ?',a:[['Ghi huyết áp','go:add-measure'],['Gọi BS Hòa','call:2']]};
+ case 'missed':return{t:'Không sao đâu bác. Bác đừng uống gấp đôi để bù nhé. Nếu gần tới lần uống sau thì bỏ qua lần đã quên; nếu chưa chắc, bác hỏi dược sĩ hoặc BS Hòa ạ.',a:[['Gọi BS Hòa','call:2'],['Xem lịch','go:home']]};
+ case 'snooze':return{t:'Vâng, 10 phút nữa cháu nhắc lại bác nhé.'};
+ case 'check':{const ds=r.b?doses.filter(x=>slotOf(x.time)===r.b):doses;const left=ds.filter(x=>x.st!=='taken');return{t:left.length?`Bác còn ${left.length} lần chưa uống${r.b?' buổi '+r.b.toLowerCase():' hôm nay'}:\n${fmtList(left)}`:`Bác đã uống đủ thuốc${r.b?' buổi '+r.b.toLowerCase():''} rồi ạ.`}}
+ case 'mark_taken':{let ds=doses.filter(x=>x.st!=='taken'&&x.st!=='skip'&&x.time<='12:59');if(r.b)ds=doses.filter(x=>slotOf(x.time)===r.b&&x.st!=='taken');
+  if(!ds.length)return{t:r.b?`Thuốc buổi ${r.b.toLowerCase()} bác đã ghi rồi ạ.`:'Hiện chưa có lần uống nào cần ghi ạ. Lần tiếp theo là '+(n?n.time+' – '+n.med.name:'ngày mai')+'.'};
+  ds.forEach(x=>take(x.id));return{t:`Cháu đã ghi bác uống: ${ds.map(x=>x.med.name).join(', ')} lúc ${NOW}. Giỏi quá ạ!`,a:[['Hoàn tác','undo']]}}
+ case 'stock':{const low=meds.filter(m=>m.stock<=7);return{t:meds.map(m=>`${m.name}: còn ${m.stock} viên`).join('\n')+(low.length?`\n${low.map(m=>m.name).join(', ')} sắp hết, bác nhờ con mua thêm nhé.`:''),a:low.length?[['Nhắn chị Lan','call:0']]:[]}}
+ case 'next':return{t:n?`Lần tiếp theo là ${n.time}: ${n.med.name} ${qtyTxt(n.med)}. ${n.med.note}.`:'Hôm nay bác đã uống đủ thuốc rồi ạ.'};
+ case 'schedule':{const ds=r.b?doses.filter(x=>slotOf(x.time)===r.b):doses;return{t:`Lịch thuốc ${r.b?'buổi '+r.b.toLowerCase():'hôm nay'} của bác:\n`+fmtList(ds),a:[['Mở lịch','go:home']]}}
+ case 'med_info':{const m=meds.find(x=>x.id===r.med);return{t:`${m.name} ${m.dose}: theo đơn ghi là “${m.purpose.toLowerCase()}”. Bác uống ${qtyTxt(m)} lúc ${m.times.join(', ')}. ${m.note}. Muốn biết thêm, bác hỏi BS Hòa nhé.`}}
+ case 'summary':{const b=log.bp.at(-1),hi=log.bp.filter(v=>v[0]>=140).length;const tk=doses.filter(x=>x.st==='taken').length;return{t:`Tuần này huyết áp của bác có ${hi}/7 ngày cao hơn 140. Lần đo gần nhất ${b.join('/')}. Đường huyết gần nhất ${String(log.glu.at(-1)).replace('.',',')} mmol/L. Hôm nay bác đã uống ${tk}/${doses.length} lần thuốc.`,a:[['Xem biểu đồ','go:health']]}}
+ case 'help':return{t:'Cháu giúp được bác: xem lịch thuốc, ghi “đã uống”, ghi huyết áp – đường huyết, nhắc khi thuốc sắp hết, và gọi người thân. Bác cứ nói tự nhiên như nói với cháu là được ạ.'};
+ case 'greet':return{t:'Cháu chào bác Hùng ạ! Hôm nay bác thấy trong người thế nào?'};
+ case 'thanks':return{t:'Dạ không có gì ạ. Bác cần gì cứ gọi cháu nhé!'};
+ default:return null}}
+window.anTamReply=t=>{const r=reply(t);return r?r.t:null};
+const slotOf=t=>t<'11:00'?'Sáng':t<'16:00'?'Trưa':'Tối';
+const msgs=$('#msgs');let hist=[];
+function addMsg(who,text,acts){const m=document.createElement('div');m.className='msg '+who;const p=document.createElement('div');p.style.whiteSpace='pre-line';p.textContent=text;m.append(p);
+ if(acts&&acts.length){const a=document.createElement('div');a.className='acts';acts.forEach(([l,cmd,cl])=>{const b=document.createElement('button');b.textContent=l;if(cl)b.className=cl;b.onclick=()=>runCmd(cmd);a.append(b)});m.append(a)}
+ if(who==='bot'){const s=document.createElement('button');s.className='say';s.innerHTML='<svg><use href="#i-speak"/></svg>Đọc to';s.onclick=()=>speak(text);m.append(s)}
+ msgs.append(m);msgs.scrollTop=msgs.scrollHeight;hist.push({role:who==='me'?'user':'assistant',content:text});return p}
+function runCmd(c){const[k,v]=c.split(':');if(k==='call')call(+v);else if(k==='go')go(v);else if(k==='undo')$('#undo').click()}
+let sample=null,tts=null,dict=null;
+async function ask(text){text=text.trim();if(!text)return;addMsg('me',text);$('#ask').value='';const r=reply(text);
+ if(r){addMsg('bot',r.t,r.a);return}
+ if(!sample){addMsg('bot','Cháu chưa hiểu ý bác lắm. Bác thử nói: “hôm nay uống thuốc gì”, “tôi uống thuốc rồi” hoặc “huyết áp 130 trên 80” nhé.');return}
+ const p=addMsg('bot','Cháu đang nghĩ…');const ctx=`Hồ sơ: bác Hùng, 72 tuổi, tăng huyết áp, tiểu đường type 2. Thuốc: ${meds.map(m=>m.name+' '+m.dose+' ('+m.purpose+') lúc '+m.times.join(',')).join('; ')}. Hôm nay: ${fmtList(doses)}. Huyết áp 7 ngày: ${log.bp.map(v=>v.join('/')).join(', ')}.`;
+ try{const out=await sample([{role:'user',content:`Bạn là "An", trợ lý trong ứng dụng nhắc thuốc cho người cao tuổi Việt Nam. Xưng "cháu", gọi người dùng là "bác". Trả lời tiếng Việt, tối đa 3 câu ngắn, từ ngữ đơn giản. Tuyệt đối không khuyên đổi liều, ngừng hay thêm thuốc; với triệu chứng nặng (đau ngực, khó thở, yếu liệt) bảo gọi 115; câu hỏi chuyên môn thì khuyên hỏi bác sĩ/dược sĩ. Chỉ dùng dữ liệu sau, không bịa.\n${ctx}\n\nCâu của bác: ${text}`}],{cache:false,modelTier:'quick',onText:({text:x})=>{p.textContent=x}});p.textContent=out.text}
+ catch(e){p.textContent='Cháu chưa trả lời được câu này. Bác thử hỏi về lịch thuốc hoặc chỉ số sức khỏe nhé.'}}
+$('#compose').onsubmit=e=>{e.preventDefault();ask($('#ask').value)};
+const quick=['Hôm nay uống thuốc gì?','Tôi uống thuốc rồi','Huyết áp 135 trên 85','Thuốc còn bao nhiêu?','Tôi thấy chóng mặt','Gọi con gái'];
+$('#chips').innerHTML=quick.map(q=>`<button type="button">${q}</button>`).join('');$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+function speak(t){if(tts){tts.speak(t,{language:'vi',rate:.9}).catch(()=>webSpeak(t))}else webSpeak(t)}
+function webSpeak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}
+addMsg('bot','Cháu chào bác Hùng! Cháu là An. Bác cần xem lịch thuốc, ghi chỉ số hay gọi người thân thì cứ nói với cháu ạ.');
+const mic=$('#mic');let live=false;
+mic.onclick=()=>{if(!dict)return;if(live){dict.stop().catch(()=>{});return}dict.start().catch(()=>{mic.hidden=true})};
+(async()=>{try{if(!window.claude)return;[sample,tts,dict]=await Promise.all(['sample','tts','dictation'].map(n=>claude.use(n).catch(()=>null)));
+ if(sample)$('#aiMode').textContent='Có trí tuệ nhân tạo hỗ trợ câu hỏi khó';
+ if(dict){mic.hidden=false;dict.onFinal(({text})=>{$('#ask').value=($('#ask').value+' '+text).trim()});dict.onState(({state})=>{live=state==='listening';mic.classList.toggle('live',live);if(!live&&$('#ask').value)ask($('#ask').value)})}}catch(_){}})();
+
+/* routing */
+const screens=[['home','Hôm nay'],['reminder','Lời nhắc 12:00'],['meds','Thuốc'],['add-med','Thêm thuốc'],['health','Sức khỏe'],['add-measure','Ghi chỉ số'],['chat','Trợ lý An'],['chat-demo','Trợ lý – hội thoại mẫu'],['family','Người thân & SOS'],['display','Cỡ chữ']];
+$('#strip').innerHTML=screens.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join('');
+let demoDone=false;
+function go(k){if(k==='reminder'){go('home');showAlarm();setHash('reminder');return}
+ if(k==='chat-demo'){go('chat');if(!demoDone){demoDone=true;['Hôm nay tôi uống thuốc gì','Huyet ap 145 tren 92'].forEach(q=>ask(q))}setHash('chat-demo');return}
+ $$('.sheet').forEach(s=>s.classList.remove('on'));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
+ const tab={'add-med':'meds','add-measure':'health',display:'home'}[k]||k;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===tab));
+ if(k==='add-med')renderWz();if(k==='add-measure')renderMForm();if(k==='health')requestAnimationFrame(drawBP);if(k==='display')renderSizes();setHash(k)}
+function setHash(k){$$('#strip a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}
+addEventListener('hashchange',()=>go(location.hash.slice(1)||'home'));
+renderHome();renderMeds();renderHealth();go(location.hash.slice(1)||'home');
+}
+</script>
+</body>
+</html>

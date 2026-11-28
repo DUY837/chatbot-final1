@@ -1,0 +1,22 @@
+[
+["Trưa nay uống thuốc gì vậy cháu","schedule"],
+["Xem giúp bác thuốc buổi sáng","schedule"],
+["Sắp tới phải uống thuốc nào","next"],
+["Tới giờ uống thuốc chưa","next"],
+["Bác uống thuốc tối xong rồi","mark_taken"],
+["Vừa uống canxi","mark_taken"],
+["Thuốc sáng nay tôi uống chưa","check"],
+["Hôm qua quên uống thuốc tối","missed"],
+["huyết áp sáng nay 160 trên 100","record_bp"],
+["Đo đường huyết được 8","record_glu"],
+["Nhịp tim hôm nay 68","record_hr"],
+["Metformin còn mấy viên","stock"],
+["Canxi dùng để làm gì","med_info"],
+["Tuần này huyết áp của tôi thế nào","summary"],
+["Tôi thấy hoa mắt, buồn nôn","symptom"],
+["Tức ngực khó chịu lắm","emergency"],
+["Gọi giúp tôi bác sĩ Hòa","call"],
+["Nhắn tin cho con trai","call"],
+["Bác không biết dùng cái này","help"],
+["Hát cho bác nghe bài gì đi","fallback"]
+]

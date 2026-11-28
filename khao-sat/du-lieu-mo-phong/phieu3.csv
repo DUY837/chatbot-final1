@@ -1,0 +1,41 @@
+Dấu thời gian,"Mã người tham gia (P1, P2, … – trùng với file thực nghiệm)",Thang đo SUS [1. Tôi nghĩ tôi sẽ muốn dùng ứng dụng này thường xuyên.],Thang đo SUS [2. Tôi thấy ứng dụng này phức tạp một cách không cần thiết.],Thang đo SUS [3. Tôi thấy ứng dụng này dễ sử dụng.],Thang đo SUS [4. Tôi nghĩ tôi cần người hướng dẫn mới dùng được ứng dụng này.],Thang đo SUS [5. Tôi thấy các chức năng được sắp xếp hợp lý.],Thang đo SUS [6. Tôi thấy ứng dụng có nhiều chỗ không nhất quán.],Thang đo SUS [7. Tôi nghĩ hầu hết mọi người sẽ học dùng ứng dụng này rất nhanh.],Thang đo SUS [8. Tôi thấy ứng dụng này rất khó dùng.],Thang đo SUS [9. Tôi cảm thấy tự tin khi dùng ứng dụng này.],Thang đo SUS [10. Tôi phải học nhiều thứ trước khi dùng được ứng dụng này.],"Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Chữ trên màn hình đủ to, dễ đọc]","Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Nút bấm đủ lớn, ít bấm nhầm]","Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Lời nhắc uống thuốc dễ thấy, dễ hiểu]",Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Hình viên thuốc giúp tôi nhận ra thuốc],Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Ghi huyết áp bằng nút + / − dễ dàng],Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Trợ lý An hiểu đúng điều tôi nói/gõ],Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Câu trả lời của Trợ lý An dễ hiểu],Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Nút gọi khẩn cấp (giữ 2 giây) dễ dùng],Ông/bà đồng ý với mỗi nhận xét ở mức nào? [Tôi tin tưởng thông tin ứng dụng hiển thị],Ông/bà có muốn dùng ứng dụng này hằng ngày không?,Kết quả từng tác vụ [T1. Xác nhận đã uống thuốc],Kết quả từng tác vụ [T2a. Ghi HA bằng biểu mẫu],Kết quả từng tác vụ [T2b. Ghi HA bằng Trợ lý An],Kết quả từng tác vụ [T3. Thêm thuốc mới],Kết quả từng tác vụ [T4. Gọi con gái],Kết quả từng tác vụ [T5. Tìm thuốc sắp hết],Kết quả từng tác vụ [T6. Hỏi lịch thuốc qua trợ lý],Thời gian (giây) – T1. Xác nhận đã uống thuốc,Thời gian (giây) – T2a. Ghi HA bằng biểu mẫu,Thời gian (giây) – T2b. Ghi HA bằng Trợ lý An,Thời gian (giây) – T3. Thêm thuốc mới,Thời gian (giây) – T4. Gọi con gái,Thời gian (giây) – T5. Tìm thuốc sắp hết,Thời gian (giây) – T6. Hỏi lịch thuốc qua trợ lý,Số lỗi – T1. Xác nhận đã uống thuốc,Số lỗi – T2a. Ghi HA bằng biểu mẫu,Số lỗi – T2b. Ghi HA bằng Trợ lý An,Số lỗi – T3. Thêm thuốc mới,Số lỗi – T4. Gọi con gái,Số lỗi – T5. Tìm thuốc sắp hết,Số lỗi – T6. Hỏi lịch thuốc qua trợ lý,"Các câu người tham gia nói/gõ với Trợ lý An (ghi nguyên văn, mỗi câu một dòng; đánh dấu [SAI] nếu trợ lý hiểu sai)"
+27/11/2026 8:00:00,P1,Hoàn toàn đồng ý,Hoàn toàn không đồng ý,Hoàn toàn đồng ý,Hoàn toàn không đồng ý,Hoàn toàn đồng ý,Không đồng ý,Hoàn toàn đồng ý,Bình thường,Hoàn toàn đồng ý,Hoàn toàn không đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Đồng ý,Đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Đồng ý,Có,"Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp",7,44,20,88,11,7,11,0,0,1,2,0,0,0,"buổi tối có thuốc gì
+tôi uống rồi
+thuốc huyết áp còn mấy viên
+cháu ơi tôi uống thuốc trưa rồi nhé
+hôm qua tôi quên uống"
+27/11/2026 8:07:00,P2,Hoàn toàn đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Hoàn toàn đồng ý,Đồng ý,Đồng ý,Đồng ý,Không đồng ý,Bình thường,Đồng ý,Đồng ý,Bình thường,Có thể,"Hoàn thành, không cần giúp","Hoàn thành, cần gợi ý","Hoàn thành, không cần giúp","Hoàn thành, cần gợi ý","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp",6,51,25,87,12,7,14,1,2,0,2,0,0,0,"ghi cân nặng 60 ký
+ghi giùm cái áp 13 8 [SAI]
+ơi An [SAI]
+chào cháu
+mai đi khám mang theo gì"
+27/11/2026 8:14:00,P3,Hoàn toàn đồng ý,Không đồng ý,Hoàn toàn đồng ý,Hoàn toàn không đồng ý,Hoàn toàn đồng ý,Không đồng ý,Hoàn toàn đồng ý,Hoàn toàn không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Đồng ý,Hoàn toàn đồng ý,Đồng ý,Bình thường,Đồng ý,Có,"Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp",6,44,19,95,7,5,10,0,0,0,2,0,0,0,"cái thuốc vàng vàng là thuốc gì [SAI]
+uống rồi mà nó cứ nhắc
+bật to chữ lên [SAI]
+đo huyết áp thấy 150 95
+mấy giờ uống tiếp"
+27/11/2026 8:21:00,P4,Hoàn toàn đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Bình thường,Bình thường,Bình thường,Bình thường,Đồng ý,Không đồng ý,Hoàn toàn đồng ý,Đồng ý,Bình thường,Đồng ý,Đồng ý,Bình thường,Đồng ý,Bình thường,Đồng ý,Có thể,"Hoàn thành, không cần giúp","Hoàn thành, cần gợi ý","Hoàn thành, cần gợi ý",Không hoàn thành,"Hoàn thành, không cần giúp",Không hoàn thành,"Hoàn thành, không cần giúp",7,51,30,,11,,15,0,0,2,3,0,0,0,"đường huyết 7
+xem lịch thuốc
+ừ uống xong rồi
+thuốc còn bao nhiêu
+hướng dẫn tôi"
+27/11/2026 8:28:00,P5,Đồng ý,Không đồng ý,Hoàn toàn đồng ý,Bình thường,Bình thường,Không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Bình thường,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Đồng ý,Đồng ý,Hoàn toàn đồng ý,Đồng ý,Có,"Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp",7,55,23,123,12,8,10,0,1,0,2,0,0,0,"gọi con gái
+có thuốc nào sắp hết không
+kêu bác sĩ Hòa [SAI]
+nhịp tim 80
+tôi uống thuốc sáng chưa"
+27/11/2026 8:35:00,P6,Bình thường,Không đồng ý,Hoàn toàn đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Hoàn toàn không đồng ý,Đồng ý,Hoàn toàn đồng ý,Đồng ý,Đồng ý,Đồng ý,Hoàn toàn đồng ý,Đồng ý,Đồng ý,Đồng ý,Có thể,"Hoàn thành, không cần giúp","Hoàn thành, cần gợi ý","Hoàn thành, cần gợi ý","Hoàn thành, cần gợi ý","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp",8,53,26,132,10,7,17,1,2,1,2,0,1,0,"cảm ơn cháu
+sao tôi hay quên thế [SAI]
+đường máu 6 phẩy 8
+hôm nay sức khỏe sao
+hôm nay uống thuốc gì"
+27/11/2026 9:42:00,P7,Đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Đồng ý,Không đồng ý,Bình thường,Không đồng ý,Đồng ý,Hoàn toàn không đồng ý,Hoàn toàn đồng ý,Hoàn toàn đồng ý,Đồng ý,Đồng ý,Bình thường,Bình thường,Hoàn toàn đồng ý,Đồng ý,Đồng ý,Có,"Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp",6,47,23,84,8,8,11,0,0,0,1,0,0,0,"tôi bị chóng mặt
+tối nay uống mấy viên [SAI]
+gọi cho con
+tức ngực quá
+gọi thằng Minh"
+27/11/2026 9:49:00,P8,Đồng ý,Không đồng ý,Bình thường,Không đồng ý,Bình thường,Không đồng ý,Bình thường,Không đồng ý,Đồng ý,Bình thường,Đồng ý,Đồng ý,Đồng ý,Hoàn toàn đồng ý,Không đồng ý,Bình thường,Đồng ý,Đồng ý,Đồng ý,Không,"Hoàn thành, cần gợi ý","Hoàn thành, cần gợi ý",Không hoàn thành,Không hoàn thành,"Hoàn thành, không cần giúp","Hoàn thành, không cần giúp","Hoàn thành, không cần giúp",9,54,,,14,12,14,1,1,1,3,1,1,1,"nhắc tôi lát nữa
+tôi uống canxi rồi
+thuốc mỡ máu uống lúc nào [SAI]
+tôi thấy mệt
+huyết áp 140 trên 90"

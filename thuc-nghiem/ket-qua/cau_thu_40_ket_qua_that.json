@@ -1,0 +1,202 @@
+[
+[
+"hôm nay uống thuốc gì",
+"schedule",
+"schedule"
+],
+[
+"tôi uống rồi",
+"mark_taken",
+"mark_taken"
+],
+[
+"huyết áp 140 trên 90",
+"record_bp",
+"record_bp"
+],
+[
+"gọi con gái",
+"call",
+"call"
+],
+[
+"thuốc còn bao nhiêu",
+"stock",
+"stock"
+],
+[
+"mấy giờ uống tiếp",
+"next",
+"next"
+],
+[
+"tôi bị chóng mặt",
+"symptom",
+"symptom"
+],
+[
+"cháu ơi tôi uống thuốc trưa rồi nhé",
+"mark_taken",
+"mark_taken"
+],
+[
+"cái thuốc vàng vàng là thuốc gì",
+"med_info",
+"schedule"
+],
+[
+"ghi giùm cái áp 13 8",
+"record_bp",
+"fallback"
+],
+[
+"nhắc tôi lát nữa",
+"snooze",
+"snooze"
+],
+[
+"đường huyết 7",
+"record_glu",
+"record_glu"
+],
+[
+"hôm qua tôi quên uống",
+"missed",
+"missed"
+],
+[
+"có thuốc nào sắp hết không",
+"stock",
+"stock"
+],
+[
+"gọi thằng Minh",
+"call",
+"call"
+],
+[
+"tức ngực quá",
+"emergency",
+"emergency"
+],
+[
+"bật to chữ lên",
+"help",
+"fallback"
+],
+[
+"tối nay uống mấy viên",
+"schedule",
+"fallback"
+],
+[
+"cảm ơn cháu",
+"thanks",
+"thanks"
+],
+[
+"hướng dẫn tôi",
+"help",
+"help"
+],
+[
+"đo huyết áp thấy 150 95",
+"record_bp",
+"record_bp"
+],
+[
+"mai đi khám mang theo gì",
+"fallback",
+"fallback"
+],
+[
+"tôi uống thuốc sáng chưa",
+"check",
+"check"
+],
+[
+"thuốc huyết áp còn mấy viên",
+"stock",
+"stock"
+],
+[
+"kêu bác sĩ Hòa",
+"call",
+"fallback"
+],
+[
+"hôm nay sức khỏe sao",
+"summary",
+"summary"
+],
+[
+"ừ uống xong rồi",
+"mark_taken",
+"mark_taken"
+],
+[
+"ơi An",
+"greet",
+"fallback"
+],
+[
+"sao tôi hay quên thế",
+"fallback",
+"missed"
+],
+[
+"nhịp tim 80",
+"record_hr",
+"record_hr"
+],
+[
+"buổi tối có thuốc gì",
+"schedule",
+"schedule"
+],
+[
+"uống rồi mà nó cứ nhắc",
+"mark_taken",
+"mark_taken"
+],
+[
+"gọi cho con",
+"call",
+"call"
+],
+[
+"tôi thấy mệt",
+"symptom",
+"symptom"
+],
+[
+"xem lịch thuốc",
+"schedule",
+"schedule"
+],
+[
+"đường máu 6 phẩy 8",
+"record_glu",
+"record_glu"
+],
+[
+"chào cháu",
+"greet",
+"greet"
+],
+[
+"thuốc mỡ máu uống lúc nào",
+"next",
+"fallback"
+],
+[
+"tôi uống canxi rồi",
+"mark_taken",
+"mark_taken"
+],
+[
+"ghi cân nặng 60 ký",
+"record_w",
+"record_w"
+]
+]

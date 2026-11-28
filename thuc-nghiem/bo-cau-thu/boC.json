@@ -1,0 +1,17 @@
+[
+["Chiều nay có thuốc gì phải uống không","schedule"],
+["Lịch uống thuốc ngày mai","schedule"],
+["Còn bao lâu nữa thì uống thuốc","next"],
+["Thuốc kế tiếp là gì","next"],
+["Ông uống rồi nhé","mark_taken"],
+["Tôi uống hết thuốc sáng rồi","mark_taken"],
+["Sáng nay quên uống Amlodipin","missed"],
+["huyet ap 118 tren 76","record_bp"],
+["Đường máu lúc đói 5,8","record_glu"],
+["Atorvastatin còn đủ không","stock"],
+["Dạo này chỉ số đường huyết ra sao","summary"],
+["Tôi bị run tay, vã mồ hôi","symptom"],
+["Ông ấy ngất xỉu rồi","emergency"],
+["Gọi điện cho cháu Lan","call"],
+["Bây giờ là mấy giờ","fallback"]
+]

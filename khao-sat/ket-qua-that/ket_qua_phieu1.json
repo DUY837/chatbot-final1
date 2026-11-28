@@ -1,0 +1,141 @@
+{
+ "n": 3,
+ "ngay": [
+  "27/11/2026"
+ ],
+ "ho_so": [
+  {
+   "id": "R1",
+   "tuoi": "70 – 74",
+   "gioi": "Nữ",
+   "benh": "Tiểu đường, Xương khớp, loãng xương",
+   "soloai": "3 – 4 loại",
+   "solan": "2 lần",
+   "cachnho": "Con cháu nhắc",
+   "quen": "1 – 2 lần",
+   "khongchac": "Thỉnh thoảng",
+   "khokhan": "Quên giờ uống, Nhầm thuốc, Không nhớ uống trước hay sau ăn",
+   "dt": "Điện thoại bàn phím (“cục gạch”)",
+   "thao": "2 – Kém",
+   "go": "Nói vào máy (giọng nói)",
+   "khodt": "Chữ nhỏ, khó đọc",
+   "troly": "—",
+   "xung": "—",
+   "chiase": "—",
+   "mongmuon": "Nhắc nhở đúng giờ",
+   "longai": "Chữ nhỏ phức tạp"
+  },
+  {
+   "id": "R2",
+   "tuoi": "60 – 64",
+   "gioi": "Nữ",
+   "benh": "Tăng huyết áp",
+   "soloai": "3 – 4 loại",
+   "solan": "2 lần",
+   "cachnho": "Tự nhớ, Hộp chia thuốc",
+   "quen": "3 – 5 lần",
+   "khongchac": "Thỉnh thoảng",
+   "khokhan": "Quên giờ uống, Chữ trên vỏ thuốc nhỏ, Không nhớ đã uống chưa",
+   "dt": "Điện thoại cảm ứng",
+   "thao": "2 – Kém",
+   "go": "Gõ không dấu",
+   "khodt": "Chữ nhỏ, khó đọc, Nút nhỏ, hay bấm nhầm",
+   "troly": "Có thể thử",
+   "xung": "“Cháu” – gọi “bác/cô/chú”",
+   "chiase": "Đồng ý tất cả",
+   "mongmuon": "kh",
+   "longai": "kh"
+  },
+  {
+   "id": "R3",
+   "tuoi": "60 – 64",
+   "gioi": "Nam",
+   "benh": "—",
+   "soloai": "1 – 2 loại",
+   "solan": "1 lần",
+   "cachnho": "Tự nhớ",
+   "quen": "1 – 2 lần",
+   "khongchac": "Chưa bao giờ",
+   "khokhan": "—",
+   "dt": "Điện thoại cảm ứng",
+   "thao": "3 – Tạm được",
+   "go": "Gõ có dấu",
+   "khodt": "—",
+   "troly": "Không muốn",
+   "xung": "“Tôi” – gọi “anh/chị”",
+   "chiase": "Đồng ý tất cả",
+   "mongmuon": "Bình thường",
+   "longai": "Không"
+  }
+ ],
+ "quen_it_nhat_1": 3,
+ "khong_chac": 2,
+ "khokhan": {
+  "Quên giờ uống": 2,
+  "Nhầm thuốc": 1,
+  "Chữ trên vỏ thuốc nhỏ": 1,
+  "Không nhớ đã uống chưa": 1,
+  "Không nhớ uống trước hay sau ăn": 1
+ },
+ "khodt": {
+  "Chữ nhỏ, khó đọc": 2,
+  "Nút nhỏ, hay bấm nhầm": 1
+ },
+ "go": {
+  "Gõ có dấu": 1,
+  "Gõ không dấu": 1,
+  "Nói vào máy (giọng nói)": 1
+ },
+ "camung": 2,
+ "luoi": {
+  "R1": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "R2": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "R3": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "luoi_bo_qua": [
+  "R1"
+ ],
+ "luoi_mot_muc": [
+  "R2",
+  "R3"
+ ]
+}

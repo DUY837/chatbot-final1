@@ -1,0 +1,415 @@
+{
+ "mo_phong": true,
+ "p1_n": 32,
+ "p1_tuoi": {
+  "60 – 64": 11,
+  "65 – 69": 4,
+  "70 – 74": 9,
+  "75 – 79": 3,
+  "80 trở lên": 5
+ },
+ "p1_tuoi70": 53.1,
+ "p1_nu": 37.5,
+ "p1_benh": {
+  "Tăng huyết áp": 75.0,
+  "Tiểu đường": 34.4,
+  "Mỡ máu cao": 53.1,
+  "Tim mạch": 9.4,
+  "Xương khớp, loãng xương": 31.2
+ },
+ "p1_soloai": {
+  "1 – 2 loại": 4,
+  "3 – 4 loại": 18,
+  "5 – 9 loại": 7,
+  "10 loại trở lên": 3
+ },
+ "p1_da_thuoc": 31.2,
+ "p1_quen": 53.1,
+ "p1_quen_dist": {
+  "Không lần nào": 15,
+  "1 – 2 lần": 11,
+  "3 – 5 lần": 3,
+  "Trên 5 lần": 3
+ },
+ "p1_quen_it": 45.5,
+ "p1_quen_nhieu": 70.0,
+ "p1_fisher_p": 0.265,
+ "p1_khongchac": 62.5,
+ "p1_khokhan": {
+  "Quên giờ uống": 28.1,
+  "Chữ trên vỏ thuốc nhỏ": 28.1,
+  "Không nhớ đã uống chưa": 28.1,
+  "Hết thuốc mà không biết": 28.1,
+  "Uống nhiều loại, rối": 25.0,
+  "Không nhớ uống trước hay sau ăn": 21.9,
+  "Nhầm thuốc": 18.8
+ },
+ "p1_khongghi": 59.4,
+ "p1_dt": {
+  "Điện thoại cảm ứng": 27,
+  "Điện thoại bàn phím (“cục gạch”)": 5,
+  "Không dùng điện thoại": 0
+ },
+ "p1_n_camung": 27,
+ "p1_thao": {
+  "1 – Rất kém": 4,
+  "2 – Kém": 8,
+  "3 – Tạm được": 10,
+  "4 – Khá": 5,
+  "5 – Thành thạo": 0
+ },
+ "p1_thao_tb": 2.59,
+ "p1_go": {
+  "Gõ có dấu": 22.2,
+  "Gõ không dấu": 51.9,
+  "Nói vào máy (giọng nói)": 14.8,
+  "Không gõ chữ được": 11.1
+ },
+ "p1_khodt": {
+  "Chữ nhỏ, khó đọc": 77.8,
+  "Nút nhỏ, hay bấm nhầm": 70.4,
+  "Nhiều chữ tiếng Anh": 66.7,
+  "Phải vuốt, giữ ngón tay": 44.4,
+  "Không biết bấm vào đâu": 29.6,
+  "Âm báo nhỏ, khó nghe": 25.9,
+  "Sợ bấm hỏng máy": 14.8
+ },
+ "p1_tinhnang": [
+  {
+   "f": "Nhắc giờ uống thuốc bằng chuông to và rung",
+   "mean": 4.56,
+   "sd": 0.58,
+   "top2": 96.3
+  },
+  {
+   "f": "Chỉnh chữ to hơn",
+   "mean": 4.48,
+   "sd": 0.64,
+   "top2": 92.6
+  },
+  {
+   "f": "Nhắc lại nếu chưa uống",
+   "mean": 4.41,
+   "sd": 0.64,
+   "top2": 92.6
+  },
+  {
+   "f": "Nút gọi khẩn cấp cho người thân / 115",
+   "mean": 4.37,
+   "sd": 0.63,
+   "top2": 92.6
+  },
+  {
+   "f": "Bấm một nút “Tôi đã uống” để ghi lại",
+   "mean": 4.22,
+   "sd": 0.7,
+   "top2": 85.2
+  },
+  {
+   "f": "Hiện hình viên thuốc để dễ nhận biết",
+   "mean": 4.04,
+   "sd": 0.81,
+   "top2": 85.2
+  },
+  {
+   "f": "Báo cho con cháu khi quên thuốc",
+   "mean": 4.04,
+   "sd": 0.65,
+   "top2": 81.5
+  },
+  {
+   "f": "Báo khi thuốc sắp hết",
+   "mean": 3.96,
+   "sd": 0.65,
+   "top2": 77.8
+  },
+  {
+   "f": "Đọc to lời nhắc và câu trả lời",
+   "mean": 3.96,
+   "sd": 0.71,
+   "top2": 74.1
+  },
+  {
+   "f": "Ghi huyết áp, đường huyết hằng ngày",
+   "mean": 3.89,
+   "sd": 0.7,
+   "top2": 77.8
+  },
+  {
+   "f": "Hỏi đáp bằng giọng nói (trợ lý ảo)",
+   "mean": 3.89,
+   "sd": 0.7,
+   "top2": 70.4
+  },
+  {
+   "f": "Xem biểu đồ chỉ số theo tuần",
+   "mean": 3.0,
+   "sd": 0.62,
+   "top2": 18.5
+  }
+ ],
+ "p1_troly": {
+  "Rất muốn": 40.7,
+  "Có thể thử": 29.6,
+  "Không muốn": 18.5,
+  "Không biết": 11.1
+ },
+ "p1_troly_ok": 70.3,
+ "p1_xung": {
+  "“Cháu” – gọi “ông/bà”": 25.9,
+  "“Cháu” – gọi “bác/cô/chú”": 63.0,
+  "“Tôi” – gọi “anh/chị”": 11.1
+ },
+ "p1_chiase": {
+  "Đồng ý tất cả": 33.3,
+  "Chỉ khi quên thuốc hoặc chỉ số bất thường": 55.6,
+  "Không đồng ý": 11.1
+ },
+ "p2_n": 16,
+ "p2_xa": 31.2,
+ "p2_tg15": 18.8,
+ "p2_lo": {
+  "Thuốc hết mà không biết": 62.5,
+  "Chỉ số bất thường không ai biết": 62.5,
+  "Uống nhầm / uống trùng": 56.2,
+  "Bố/mẹ quên thuốc": 37.5,
+  "Có chuyện khẩn cấp khi ở một mình": 25.0
+ },
+ "p2_kenh": {
+  "Zalo": 93.8,
+  "Ứng dụng riêng": 50.0,
+  "Tin nhắn SMS": 25.0,
+  "Cuộc gọi": 25.0
+ },
+ "p2_tinhnang": [
+  {
+   "f": "Nhận thông báo khi bố/mẹ quên thuốc quá 30 phút",
+   "mean": 4.62,
+   "sd": 0.5,
+   "top2": 100.0
+  },
+  {
+   "f": "Nhập/sửa đơn thuốc từ xa giúp bố/mẹ",
+   "mean": 4.44,
+   "sd": 0.63,
+   "top2": 93.8
+  },
+  {
+   "f": "Cảnh báo ngay khi chỉ số bất thường",
+   "mean": 4.38,
+   "sd": 0.62,
+   "top2": 93.8
+  },
+  {
+   "f": "Nhận cuộc gọi + vị trí khi bố/mẹ bấm khẩn cấp",
+   "mean": 4.38,
+   "sd": 0.62,
+   "top2": 93.8
+  },
+  {
+   "f": "Nhận báo cáo chỉ số sức khỏe hằng tuần",
+   "mean": 4.06,
+   "sd": 0.68,
+   "top2": 81.2
+  },
+  {
+   "f": "Nhắc mua thuốc khi sắp hết",
+   "mean": 3.94,
+   "sd": 0.68,
+   "top2": 75.0
+  },
+  {
+   "f": "Xem lịch sử uống thuốc hằng ngày",
+   "mean": 3.69,
+   "sd": 0.79,
+   "top2": 75.0
+  }
+ ],
+ "so_sanh": [
+  {
+   "lab": "Báo người thân khi quên thuốc",
+   "nct": 4.04,
+   "ncs": 4.62,
+   "p": 0.005
+  },
+  {
+   "lab": "Gọi khẩn cấp",
+   "nct": 4.37,
+   "ncs": 4.38,
+   "p": 1.0
+  },
+  {
+   "lab": "Báo thuốc sắp hết",
+   "nct": 3.96,
+   "ncs": 3.94,
+   "p": 0.91
+  },
+  {
+   "lab": "Báo cáo chỉ số theo tuần",
+   "nct": 3.0,
+   "ncs": 4.06,
+   "p": 0.0
+  }
+ ],
+ "p3_n": 8,
+ "sus": {
+  "P1": 92.5,
+  "P2": 77.5,
+  "P3": 90.0,
+  "P4": 67.5,
+  "P5": 70.0,
+  "P6": 77.5,
+  "P7": 75.0,
+  "P8": 65.0
+ },
+ "sus_mean": 76.9,
+ "sus_sd": 10.0,
+ "sus_ci": [
+  68.5,
+  85.2
+ ],
+ "sus_min": 65.0,
+ "sus_max": 92.5,
+ "sus_t": 2.52,
+ "sus_p": 0.04,
+ "sus_tren68": 6,
+ "sus_grade": "Trên trung bình",
+ "task": [
+  {
+   "t": "T1. Xác nhận đã uống thuốc",
+   "ok": 8,
+   "help": 1,
+   "fail": 0,
+   "tg_mean": 7.0,
+   "tg_med": 7.0,
+   "loi": 0.38
+  },
+  {
+   "t": "T2a. Ghi HA bằng biểu mẫu",
+   "ok": 8,
+   "help": 4,
+   "fail": 0,
+   "tg_mean": 49.9,
+   "tg_med": 51.0,
+   "loi": 0.75
+  },
+  {
+   "t": "T2b. Ghi HA bằng Trợ lý An",
+   "ok": 7,
+   "help": 2,
+   "fail": 1,
+   "tg_mean": 23.7,
+   "tg_med": 23.0,
+   "loi": 0.62
+  },
+  {
+   "t": "T3. Thêm thuốc mới",
+   "ok": 6,
+   "help": 2,
+   "fail": 2,
+   "tg_mean": 101.5,
+   "tg_med": 91.5,
+   "loi": 2.12
+  },
+  {
+   "t": "T4. Gọi con gái",
+   "ok": 8,
+   "help": 0,
+   "fail": 0,
+   "tg_mean": 10.6,
+   "tg_med": 11.0,
+   "loi": 0.12
+  },
+  {
+   "t": "T5. Tìm thuốc sắp hết",
+   "ok": 7,
+   "help": 0,
+   "fail": 1,
+   "tg_mean": 7.7,
+   "tg_med": 7.0,
+   "loi": 0.25
+  },
+  {
+   "t": "T6. Hỏi lịch thuốc qua trợ lý",
+   "ok": 8,
+   "help": 0,
+   "fail": 0,
+   "tg_mean": 12.8,
+   "tg_med": 12.5,
+   "loi": 0.12
+  }
+ ],
+ "task_rate": 92.9,
+ "task_rate_nohelp": 76.8,
+ "t2_n": 7,
+ "t2a_med": 51.0,
+ "t2b_med": 23.0,
+ "t2_giam": 54.9,
+ "t2_p": 0.016,
+ "t2_nhanh_hon": 7,
+ "phan": [
+  {
+   "f": "Chữ trên màn hình đủ to, dễ đọc",
+   "mean": 4.62,
+   "agree": 100.0
+  },
+  {
+   "f": "Nút bấm đủ lớn, ít bấm nhầm",
+   "mean": 4.62,
+   "agree": 100.0
+  },
+  {
+   "f": "Lời nhắc uống thuốc dễ thấy, dễ hiểu",
+   "mean": 4.12,
+   "agree": 87.5
+  },
+  {
+   "f": "Hình viên thuốc giúp tôi nhận ra thuốc",
+   "mean": 4.38,
+   "agree": 100.0
+  },
+  {
+   "f": "Ghi huyết áp bằng nút + / − dễ dàng",
+   "mean": 3.5,
+   "agree": 62.5
+  },
+  {
+   "f": "Trợ lý An hiểu đúng điều tôi nói/gõ",
+   "mean": 3.88,
+   "agree": 50.0
+  },
+  {
+   "f": "Câu trả lời của Trợ lý An dễ hiểu",
+   "mean": 4.25,
+   "agree": 100.0
+  },
+  {
+   "f": "Nút gọi khẩn cấp (giữ 2 giây) dễ dùng",
+   "mean": 4.0,
+   "agree": 75.0
+  },
+  {
+   "f": "Tôi tin tưởng thông tin ứng dụng hiển thị",
+   "mean": 3.88,
+   "agree": 87.5
+  }
+ ],
+ "muon": {
+  "Có": 4,
+  "Có thể": 3,
+  "Không": 1
+ },
+ "cau_n": 40,
+ "cau_sai": 8,
+ "cau_acc": 80.0,
+ "cau_sai_vd": [
+  "ghi giùm cái áp 13 8",
+  "ơi An",
+  "cái thuốc vàng vàng là thuốc gì",
+  "bật to chữ lên",
+  "kêu bác sĩ Hòa",
+  "sao tôi hay quên thế",
+  "tối nay uống mấy viên",
+  "thuốc mỡ máu uống lúc nào"
+ ]
+}
